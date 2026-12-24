@@ -22,7 +22,7 @@ claude plugin marketplace add scenedraw/excalidraw-skill
 ```
 
 ```bash
-claude plugin install excalidraw@scenedraw
+claude plugin install scenedraw@scenedraw
 ```
 
 It needs Node 18 or newer. There is nothing else to install: no Python, no browser download, no API key.

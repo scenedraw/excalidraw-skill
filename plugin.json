@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "scenedraw",
+  "version": "0.1.0",
+  "description": "Draws system design, data and AI agent architectures as hand-drawn, editable Excalidraw files, with 65 ready-made pictures. A bundled Node script does the layout and checks it for overlaps.",
+  "author": { "name": "Scenedraw", "email": "hello@scenedraw.app", "url": "https://scenedraw.app" },
+  "homepage": "https://scenedraw.app/excalidraw-skill",
+  "repository": "https://github.com/scenedraw/excalidraw-skill",
+  "license": "MIT",
+  "keywords": ["excalidraw", "diagram", "architecture", "system-design", "aws", "ai-agents"]
+}
