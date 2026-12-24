@@ -748,7 +748,7 @@
    "x": 935,
    "y": 1126,
    "width": 210,
-   "height": 198,
+   "height": 227,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -780,7 +780,7 @@
     ],
     [
      210,
-     -198
+     -227
     ]
    ],
    "lastCommittedPoint": null,
@@ -790,7 +790,7 @@
     "gap": 4
    },
    "endBinding": {
-    "elementId": "node-postgres",
+    "elementId": "node-postgres:primary",
     "focus": 0,
     "gap": 4
    },
@@ -802,7 +802,7 @@
    "id": "arrow-13-label",
    "type": "text",
    "x": 986,
-   "y": 1017,
+   "y": 1003,
    "width": 107,
    "height": 20,
    "angle": 0,
@@ -4895,12 +4895,7 @@
    "version": 1,
    "versionNonce": 867144297,
    "isDeleted": false,
-   "boundElements": [
-    {
-     "id": "arrow-13",
-     "type": "arrow"
-    }
-   ],
+   "boundElements": [],
    "updated": 1,
    "link": null,
    "locked": false
@@ -7350,6 +7345,40 @@
    "containerId": null,
    "autoResize": true,
    "lineHeight": 1.25
+  },
+  {
+   "id": "node-postgres:primary",
+   "type": "rectangle",
+   "x": 1149,
+   "y": 862,
+   "width": 70,
+   "height": 74,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffffff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 0,
+   "groupIds": [
+    "postgres-group"
+   ],
+   "frameId": null,
+   "roundness": null,
+   "seed": 1550537043,
+   "version": 1,
+   "versionNonce": 1072753785,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "id": "arrow-13",
+     "type": "arrow"
+    }
+   ],
+   "updated": 1,
+   "link": null,
+   "locked": false
   },
   {
    "id": "title",

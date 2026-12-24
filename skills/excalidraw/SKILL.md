@@ -77,6 +77,8 @@ You say what goes where in rows and columns. `scripts/draw.mjs` does the sizes, 
 
 To keep a product's name on another picture, set both: `"shape": "sharded-replicas", "label": "Postgres"`.
 
+Arrows into `replicas` and `sharded-replicas` go to the primary. Put "reads" in the label of one that only reads, and it can go to a replica.
+
 ## Laying it out
 
 - Run the main path in one direction, usually left to right along one row. Branches go above and below it.

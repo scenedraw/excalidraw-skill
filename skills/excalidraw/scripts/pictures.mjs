@@ -284,7 +284,10 @@ const shards = (items) => {
   };
 };
 
-/** A database that takes writes and copies them to others. */
+/**
+ * A database that takes writes and copies them to others. Arrows into it go to
+ * `primary`, from one of its `sides`, and keep clear of the `copies`.
+ */
 const replicas = (items) => {
   const [first, ...rest] = names(
     items,
@@ -297,6 +300,14 @@ const replicas = (items) => {
   return {
     width: 182,
     height,
+    primary: {
+      x: 0,
+      y: middle - 37,
+      width: 70,
+      height: 74,
+      sides: ["left", "top", "bottom"],
+    },
+    copies: { x: 74, y: 0, width: 108, height },
     parts: [
       ...cylinder(0, middle - 37, 70, 74, BLUE),
       words(first, 35, middle + 6, fit(first, 13, 64)),
@@ -318,9 +329,12 @@ const replicas = (items) => {
 /** Shards that each have a primary and a replica. */
 const shardedReplicas = (items) => {
   const shardNames = names(items, ["shard 1", "shard 2", "shard N"], 5);
+  const width = shardNames.length * 74 - 8;
   return {
-    width: shardNames.length * 74 - 8,
+    width,
     height: 142,
+    primary: { x: 0, y: 0, width, height: 62, sides: ["left", "top", "right"] },
+    copies: { x: 0, y: 64, width, height: 78 },
     parts: shardNames.flatMap((name, i) => [
       ...cylinder(i * 74, 0, 66, 62, BLUE),
       words(name, i * 74 + 33, 36, fit(name, 13, 60)),

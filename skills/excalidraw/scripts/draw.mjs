@@ -205,6 +205,9 @@ const hits = (a, b, box) => {
 
 const segments = (path) => path.slice(1).map((b, i) => [path[i], b]);
 
+/** "reads", but not "reads and writes". */
+const isRead = (label) => /\bread/i.test(label) && !/\bwrit/i.test(label);
+
 /** Do two paths cross, or run on top of each other? */
 const clash = (first, second) => {
   let cost = 0;
@@ -480,11 +483,27 @@ const drawBoxes = (spec, problems) => {
         }
       : node;
 
+  /** One part of a node's picture, such as the primary, where it is drawn. */
+  const partBox = (node, part) => {
+    const { x, y } = pictureBox(node);
+    return { ...part, x: x + part.x, y: y + part.y };
+  };
+
   // Each arrow takes the cheapest path that stays clear of other nodes.
   const routed = [];
   const usedPorts = new Map();
   /** Where an arrow meets a node, `offset` along that side. */
-  const port = (node, side, offset) => {
+  const port = (node, side, offset, primary) => {
+    if (primary) {
+      const x = primary.x + (0.5 + offset) * primary.width;
+      const y = primary.y + (0.5 + offset) * primary.height;
+      return {
+        left: { x: primary.x - 4, y },
+        right: { x: primary.x + primary.width + 4, y },
+        top: { x, y: primary.y - 4 },
+        bottom: { x, y: node.y + node.height + 4 },
+      }[side];
+    }
     const width = node.picture?.width ?? node.width;
     const height = node.middle * 2;
     const x = node.x + node.width / 2;
@@ -542,9 +561,18 @@ const drawBoxes = (spec, problems) => {
     }
     const offsets = (node) =>
       ["ellipse", "diamond"].includes(node.shape) ? [0] : [0, -0.25, 0.25];
+    // Writes go to the primary. A read can go to any copy.
+    const primary =
+      to.picture?.primary && !isRead(arrow.label)
+        ? partBox(to, to.picture.primary)
+        : null;
+    const solid = (node) =>
+      node === to && primary
+        ? [primary, partBox(to, to.picture.copies)]
+        : [pictureBox(node)];
     let best = null;
     for (const s of Object.keys(out)) {
-      for (const t of Object.keys(out)) {
+      for (const t of primary?.sides ?? Object.keys(out)) {
         for (const so of offsets(from)) {
           for (const to_ of offsets(to)) {
             const ports = [`${from.id}:${s}:${so}`, `${to.id}:${t}:${to_}`];
@@ -554,19 +582,15 @@ const drawBoxes = (spec, problems) => {
             );
             for (const path of paths(
               port(from, s, so),
-              port(to, t, to_),
+              port(to, t, to_, primary),
               s,
               t,
             )) {
               const blocked = all.filter((node) =>
                 segments(path).some(([a, b]) =>
-                  hits(
-                    a,
-                    b,
-                    node === from || node === to
-                      ? grow(pictureBox(node), -2)
-                      : grow(node, 12),
-                  ),
+                  node === from || node === to
+                    ? solid(node).some((box) => hits(a, b, grow(box, -2)))
+                    : hits(a, b, grow(node, 12)),
                 ),
               );
               const [a, b] = [path[0], path.at(-1)];
@@ -593,6 +617,8 @@ const drawBoxes = (spec, problems) => {
                 // Meet a side head on, rather than sliding along it.
                 (diagonal && (slides(s, a, b) || slides(t, b, a)) ? 500 : 0) +
                 (Math.abs(so) + Math.abs(to_)) * 60 +
+                // From below, the name is between the arrow and the primary.
+                (primary && t === "bottom" ? 200 : 0) +
                 taken * 150 +
                 routed.reduce(
                   (sum, other) => sum + clash(path, other.path),
@@ -634,7 +660,7 @@ const drawBoxes = (spec, problems) => {
     best.ports.forEach((key) =>
       usedPorts.set(key, (usedPorts.get(key) ?? 0) + 1),
     );
-    routed.push({ ...arrow, ...best });
+    routed.push({ ...arrow, ...best, primary });
   }
 
   // Back to front: groups, arrows, nodes.
@@ -778,9 +804,26 @@ const drawBoxes = (spec, problems) => {
       bind(shape, `${id}-label`, "text");
     }
   }
+  /** An invisible box over the primary, for arrows to hold on to. */
+  const primaryShape = (nodeId, box) => {
+    const id = `node-${nodeId}:primary`;
+    if (!shapes.has(id)) {
+      const shape = element(id, "rectangle", box, {
+        backgroundColor: "#ffffff",
+        opacity: 0,
+        groupIds: [`${nodeId}-group`],
+      });
+      shapes.set(id, shape);
+      nodeElements.push(shape);
+    }
+    return shapes.get(id);
+  };
   routed.forEach((arrow, index) => {
     const id = `arrow-${index + 1}`;
-    const [from, to] = [shapes.get(arrow.from), shapes.get(arrow.to)];
+    const from = shapes.get(arrow.from);
+    const to = arrow.primary
+      ? primaryShape(arrow.to, arrow.primary)
+      : shapes.get(arrow.to);
     const shape = arrowElement(id, arrow.path, {
       from: from.id,
       to: to.id,
