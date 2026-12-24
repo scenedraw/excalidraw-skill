@@ -9,7 +9,7 @@ This was drawn from one paragraph of text. The agent wrote a short list of parts
 
 ## Install
 
-With the [skills](https://github.com/vercel-labs/skills) command, for Claude Code, Cursor, Codex and other agents:
+With the [skills](https://github.com/vercel-labs/skills) command, for Claude Code, Codex and other agents that support skills:
 
 ```bash
 npx skills add scenedraw/excalidraw-skill
