@@ -1,0 +1,58 @@
+{
+  "title": "URL shortener",
+  "nodes": [
+    { "id": "web", "label": "Web", "at": [0, 0], "shape": "browser" },
+    { "id": "app", "label": "Mobile", "at": [0, 1], "shape": "mobile" },
+    {
+      "id": "lb",
+      "label": "Load balancer",
+      "at": [1, 0.5],
+      "shape": "load-balancer"
+    },
+    {
+      "id": "api",
+      "label": "API servers",
+      "note": "make and resolve links",
+      "at": [2, 0.5],
+      "shape": "servers",
+      "color": "blue"
+    },
+    {
+      "id": "cache",
+      "label": "Redis",
+      "note": "hot links, 24 h",
+      "at": [3, 0],
+      "shape": "cache"
+    },
+    {
+      "id": "db",
+      "label": "Postgres",
+      "note": "all links",
+      "at": [3, 1],
+      "shape": "database"
+    },
+    { "id": "queue", "label": "Click events", "at": [2, 2], "shape": "queue" },
+    {
+      "id": "worker",
+      "label": "Stats worker",
+      "at": [3, 2],
+      "color": "purple"
+    },
+    { "id": "stats", "label": "Stats", "at": [4, 2], "shape": "columnar-db" }
+  ],
+  "arrows": [
+    { "from": "web", "to": "lb" },
+    { "from": "app", "to": "lb" },
+    { "from": "lb", "to": "api" },
+    { "from": "api", "to": "cache", "label": "1. look up code" },
+    { "from": "api", "to": "db", "label": "2. on a miss" },
+    {
+      "from": "api",
+      "to": "queue",
+      "label": "3. log the click",
+      "dashed": true
+    },
+    { "from": "queue", "to": "worker" },
+    { "from": "worker", "to": "stats" }
+  ]
+}

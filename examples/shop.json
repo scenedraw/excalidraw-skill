@@ -1,0 +1,226 @@
+{
+  "title": "Online shop",
+  "nodes": [
+    {
+      "id": "shoppers",
+      "label": "Shoppers",
+      "at": [0, 2.5],
+      "shape": "user"
+    },
+    {
+      "id": "web",
+      "label": "Web app",
+      "at": [1, 2],
+      "shape": "browser"
+    },
+    {
+      "id": "mobile",
+      "label": "Mobile app",
+      "at": [1, 3],
+      "shape": "mobile"
+    },
+    {
+      "id": "cloudflare",
+      "at": [2, 2.5],
+      "shape": "Cloudflare"
+    },
+    {
+      "id": "gateway",
+      "label": "API gateway",
+      "at": [3, 2.5],
+      "shape": "api-gateway"
+    },
+    {
+      "id": "catalog",
+      "label": "Catalog",
+      "at": [4, 0.5],
+      "shape": "service"
+    },
+    {
+      "id": "cart",
+      "label": "Cart",
+      "at": [4, 2.5],
+      "shape": "service"
+    },
+    {
+      "id": "checkout",
+      "label": "Checkout",
+      "at": [4, 5],
+      "shape": "service"
+    },
+    {
+      "id": "elasticsearch",
+      "at": [5, 0],
+      "shape": "Elasticsearch"
+    },
+    {
+      "id": "mongodb",
+      "at": [5, 1],
+      "shape": "MongoDB"
+    },
+    {
+      "id": "cron",
+      "label": "Cron job",
+      "note": "every hour",
+      "at": [5, 2],
+      "shape": "scheduler"
+    },
+    {
+      "id": "redis",
+      "at": [5, 3],
+      "shape": "Redis"
+    },
+    {
+      "id": "postgres",
+      "label": "Postgres",
+      "note": "EU primary; US, Asia replicas",
+      "items": ["EU", "US", "Asia"],
+      "at": [5, 4],
+      "shape": "replicas"
+    },
+    {
+      "id": "kafka",
+      "label": "Kafka",
+      "at": [5, 5],
+      "shape": "Kafka",
+      "note": "order events"
+    },
+    {
+      "id": "stripe",
+      "label": "Stripe",
+      "at": [5, 6],
+      "shape": "external"
+    },
+    {
+      "id": "fulfilment",
+      "label": "Fulfilment worker",
+      "at": [6, 4],
+      "shape": "worker"
+    },
+    {
+      "id": "warehouse",
+      "label": "Warehouse partner API",
+      "at": [7, 4],
+      "shape": "external"
+    },
+    {
+      "id": "email",
+      "label": "Email worker",
+      "at": [6, 5],
+      "shape": "worker"
+    },
+    {
+      "id": "sendgrid",
+      "label": "SendGrid",
+      "at": [7, 5],
+      "shape": "external"
+    },
+    {
+      "id": "flink",
+      "at": [6, 6],
+      "shape": "Flink"
+    },
+    {
+      "id": "bigquery",
+      "at": [7, 6],
+      "shape": "BigQuery"
+    }
+  ],
+  "arrows": [
+    {
+      "from": "shoppers",
+      "to": "web"
+    },
+    {
+      "from": "shoppers",
+      "to": "mobile"
+    },
+    {
+      "from": "web",
+      "to": "cloudflare"
+    },
+    {
+      "from": "mobile",
+      "to": "cloudflare"
+    },
+    {
+      "from": "cloudflare",
+      "to": "gateway"
+    },
+    {
+      "from": "gateway",
+      "to": "catalog"
+    },
+    {
+      "from": "gateway",
+      "to": "cart"
+    },
+    {
+      "from": "gateway",
+      "to": "checkout"
+    },
+    {
+      "from": "catalog",
+      "to": "elasticsearch",
+      "label": "reads"
+    },
+    {
+      "from": "catalog",
+      "to": "mongodb",
+      "label": "reads"
+    },
+    {
+      "from": "cron",
+      "to": "cart",
+      "label": "close abandoned carts",
+      "dashed": true
+    },
+    {
+      "from": "cart",
+      "to": "redis"
+    },
+    {
+      "from": "checkout",
+      "to": "postgres",
+      "label": "writes orders"
+    },
+    {
+      "from": "checkout",
+      "to": "kafka",
+      "label": "order event"
+    },
+    {
+      "from": "checkout",
+      "to": "stripe",
+      "label": "charges card"
+    },
+    {
+      "from": "kafka",
+      "to": "fulfilment"
+    },
+    {
+      "from": "fulfilment",
+      "to": "warehouse",
+      "label": "updates"
+    },
+    {
+      "from": "kafka",
+      "to": "email"
+    },
+    {
+      "from": "email",
+      "to": "sendgrid",
+      "label": "sends mail"
+    },
+    {
+      "from": "kafka",
+      "to": "flink"
+    },
+    {
+      "from": "flink",
+      "to": "bigquery",
+      "label": "reporting"
+    }
+  ],
+  "notes": ["Checkout retries Stripe twice, then marks the order as pending."]
+}

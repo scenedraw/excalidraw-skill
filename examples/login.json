@@ -1,0 +1,34 @@
+{
+  "title": "Sign in with Google",
+  "actors": [
+    { "id": "Browser" },
+    { "id": "App", "label": "App server", "color": "green" },
+    { "id": "Google", "color": "yellow" }
+  ],
+  "messages": [
+    { "from": "Browser", "to": "App", "label": "GET /login" },
+    {
+      "from": "App",
+      "to": "Browser",
+      "label": "redirect to Google",
+      "reply": true
+    },
+    { "from": "Browser", "to": "Google", "label": "sign in and allow access" },
+    {
+      "from": "Google",
+      "to": "Browser",
+      "label": "redirect with a code",
+      "reply": true
+    },
+    { "from": "Browser", "to": "App", "label": "code" },
+    { "from": "App", "to": "Google", "label": "swap the code for tokens" },
+    { "from": "Google", "to": "App", "label": "tokens", "reply": true },
+    { "from": "App", "to": "App", "label": "create the session" },
+    {
+      "from": "App",
+      "to": "Browser",
+      "label": "signed in, set cookie",
+      "reply": true
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "title": "Customer support agent",
+  "nodes": [
+    { "id": "user", "label": "Customer", "at": [0, 0], "shape": "browser" },
+    {
+      "id": "guard",
+      "label": "Guardrails",
+      "note": "personal data, abuse",
+      "at": [1, 0],
+      "shape": "guardrails"
+    },
+    { "id": "agent", "label": "Support agent", "at": [2, 0], "shape": "agent" },
+    {
+      "id": "llm",
+      "at": [3, 0],
+      "shape": "Claude",
+      "note": "plans the next step"
+    },
+    {
+      "id": "docs",
+      "label": "Help articles",
+      "at": [0, 1],
+      "shape": "documents"
+    },
+    {
+      "id": "vec",
+      "at": [1, 1],
+      "shape": "pgvector",
+      "note": "finds matching articles"
+    },
+    {
+      "id": "tools",
+      "label": "Order tools",
+      "at": [2, 1],
+      "shape": "mcp-server"
+    },
+    {
+      "id": "ok",
+      "label": "Support lead",
+      "note": "approves refunds over $50",
+      "at": [3, 1],
+      "shape": "approver"
+    }
+  ],
+  "arrows": [
+    { "from": "user", "to": "guard", "label": "question" },
+    { "from": "guard", "to": "agent" },
+    { "from": "agent", "to": "llm", "label": "context" },
+    { "from": "docs", "to": "vec", "label": "embed", "dashed": true },
+    { "from": "vec", "to": "agent", "label": "articles" },
+    { "from": "agent", "to": "tools", "label": "look up order" },
+    { "from": "tools", "to": "ok", "label": "refund?" }
+  ]
+}

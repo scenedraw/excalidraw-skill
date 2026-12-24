@@ -1,0 +1,329 @@
+{
+  "nodes": [
+    {
+      "id": "user",
+      "at": [0, 0],
+      "shape": "user"
+    },
+    {
+      "id": "browser",
+      "at": [1, 0],
+      "shape": "browser"
+    },
+    {
+      "id": "mobile",
+      "at": [2, 0],
+      "shape": "mobile"
+    },
+    {
+      "id": "dns",
+      "at": [3, 0],
+      "shape": "dns"
+    },
+    {
+      "id": "cdn",
+      "at": [4, 0],
+      "shape": "cdn"
+    },
+    {
+      "id": "load-balancer",
+      "at": [5, 0],
+      "shape": "load-balancer"
+    },
+    {
+      "id": "api-gateway",
+      "at": [6, 0],
+      "shape": "api-gateway"
+    },
+    {
+      "id": "firewall",
+      "at": [7, 0],
+      "shape": "firewall"
+    },
+    {
+      "id": "external",
+      "at": [8, 0],
+      "shape": "external"
+    },
+    {
+      "id": "auth",
+      "at": [9, 0],
+      "shape": "auth"
+    },
+    {
+      "id": "servers",
+      "at": [0, 1],
+      "shape": "servers"
+    },
+    {
+      "id": "server",
+      "at": [1, 1],
+      "shape": "server"
+    },
+    {
+      "id": "containers",
+      "at": [2, 1],
+      "shape": "containers"
+    },
+    {
+      "id": "function",
+      "at": [3, 1],
+      "shape": "function"
+    },
+    {
+      "id": "worker",
+      "at": [4, 1],
+      "shape": "worker"
+    },
+    {
+      "id": "workflow",
+      "at": [5, 1],
+      "shape": "workflow"
+    },
+    {
+      "id": "scheduler",
+      "at": [6, 1],
+      "shape": "scheduler"
+    },
+    {
+      "id": "rate-limiter",
+      "at": [7, 1],
+      "shape": "rate-limiter"
+    },
+    {
+      "id": "secrets",
+      "at": [8, 1],
+      "shape": "secrets"
+    },
+    {
+      "id": "metrics",
+      "at": [9, 1],
+      "shape": "metrics"
+    },
+    {
+      "id": "database",
+      "at": [0, 2],
+      "shape": "database"
+    },
+    {
+      "id": "replicas",
+      "at": [1, 2],
+      "shape": "replicas"
+    },
+    {
+      "id": "shards",
+      "at": [2, 2],
+      "shape": "shards"
+    },
+    {
+      "id": "sharded-replicas",
+      "at": [3, 2],
+      "shape": "sharded-replicas"
+    },
+    {
+      "id": "wide-column",
+      "at": [4, 2],
+      "shape": "wide-column"
+    },
+    {
+      "id": "wide-column-table",
+      "at": [5, 2],
+      "shape": "wide-column-table"
+    },
+    {
+      "id": "key-value",
+      "at": [6, 2],
+      "shape": "key-value"
+    },
+    {
+      "id": "key-value-table",
+      "at": [7, 2],
+      "shape": "key-value-table"
+    },
+    {
+      "id": "document-db",
+      "at": [8, 2],
+      "shape": "document-db"
+    },
+    {
+      "id": "graph-db",
+      "at": [9, 2],
+      "shape": "graph-db"
+    },
+    {
+      "id": "time-series",
+      "at": [0, 3],
+      "shape": "time-series"
+    },
+    {
+      "id": "cache",
+      "at": [1, 3],
+      "shape": "cache"
+    },
+    {
+      "id": "search-index",
+      "at": [2, 3],
+      "shape": "search-index"
+    },
+    {
+      "id": "object-storage",
+      "at": [3, 3],
+      "shape": "object-storage"
+    },
+    {
+      "id": "file-storage",
+      "at": [4, 3],
+      "shape": "file-storage"
+    },
+    {
+      "id": "cold-storage",
+      "at": [5, 3],
+      "shape": "cold-storage"
+    },
+    {
+      "id": "columnar-db",
+      "at": [6, 3],
+      "shape": "columnar-db"
+    },
+    {
+      "id": "warehouse",
+      "at": [7, 3],
+      "shape": "warehouse"
+    },
+    {
+      "id": "warehouse-compute",
+      "at": [8, 3],
+      "shape": "warehouse-compute"
+    },
+    {
+      "id": "hash-ring",
+      "at": [9, 3],
+      "shape": "hash-ring"
+    },
+    {
+      "id": "queue",
+      "at": [0, 4],
+      "shape": "queue"
+    },
+    {
+      "id": "pub-sub",
+      "at": [1, 4],
+      "shape": "pub-sub"
+    },
+    {
+      "id": "stream",
+      "at": [2, 4],
+      "shape": "stream"
+    },
+    {
+      "id": "stream-topics",
+      "at": [3, 4],
+      "shape": "stream-topics"
+    },
+    {
+      "id": "stream-partitions",
+      "at": [4, 4],
+      "shape": "stream-partitions"
+    },
+    {
+      "id": "cdc",
+      "at": [5, 4],
+      "shape": "cdc"
+    },
+    {
+      "id": "pipeline",
+      "at": [6, 4],
+      "shape": "pipeline"
+    },
+    {
+      "id": "llm",
+      "at": [7, 4],
+      "shape": "llm"
+    },
+    {
+      "id": "agent",
+      "at": [8, 4],
+      "shape": "agent"
+    },
+    {
+      "id": "agents",
+      "at": [9, 4],
+      "shape": "agents"
+    },
+    {
+      "id": "agent-team",
+      "at": [0, 5],
+      "shape": "agent-team"
+    },
+    {
+      "id": "agent-loop",
+      "at": [1, 5],
+      "shape": "agent-loop"
+    },
+    {
+      "id": "tools",
+      "at": [2, 5],
+      "shape": "tools"
+    },
+    {
+      "id": "mcp-server",
+      "at": [3, 5],
+      "shape": "mcp-server"
+    },
+    {
+      "id": "context-window",
+      "at": [4, 5],
+      "shape": "context-window"
+    },
+    {
+      "id": "memory",
+      "at": [5, 5],
+      "shape": "memory"
+    },
+    {
+      "id": "vector-db",
+      "at": [6, 5],
+      "shape": "vector-db"
+    },
+    {
+      "id": "embeddings",
+      "at": [7, 5],
+      "shape": "embeddings"
+    },
+    {
+      "id": "documents",
+      "at": [8, 5],
+      "shape": "documents"
+    },
+    {
+      "id": "web-search",
+      "at": [9, 5],
+      "shape": "web-search"
+    },
+    {
+      "id": "guardrails",
+      "at": [0, 6],
+      "shape": "guardrails"
+    },
+    {
+      "id": "approver",
+      "at": [1, 6],
+      "shape": "approver"
+    },
+    {
+      "id": "sandbox",
+      "at": [2, 6],
+      "shape": "sandbox"
+    },
+    {
+      "id": "evals",
+      "at": [3, 6],
+      "shape": "evals"
+    },
+    {
+      "id": "trace",
+      "at": [4, 6],
+      "shape": "trace"
+    }
+  ]
+}

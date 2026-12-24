@@ -1,0 +1,11 @@
+{
+  "name": "scenedraw",
+  "owner": { "name": "Scenedraw", "email": "hello@scenedraw.app" },
+  "plugins": [
+    {
+      "name": "excalidraw",
+      "source": "./",
+      "description": "Draws system, data and AI agent architectures as editable Excalidraw diagrams."
+    }
+  ]
+}

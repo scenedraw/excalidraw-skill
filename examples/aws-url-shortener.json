@@ -1,0 +1,126 @@
+{
+  "title": "URL shortener on AWS, with click analytics",
+  "nodes": [
+    { "id": "client", "label": "Clients", "at": [0, 1], "shape": "browser" },
+    {
+      "id": "edge",
+      "label": "CloudFront",
+      "note": "with Route 53",
+      "at": [1, 1],
+      "shape": "CloudFront"
+    },
+    {
+      "id": "waf",
+      "label": "WAF",
+      "note": "TLS, rate limits",
+      "at": [2, 1],
+      "shape": "WAF"
+    },
+    { "id": "alb", "at": [3, 1], "shape": "ALB" },
+    {
+      "id": "create",
+      "label": "Create service",
+      "note": "POST /links",
+      "at": [4, 0],
+      "shape": "Fargate"
+    },
+    {
+      "id": "redirect",
+      "label": "Redirect service",
+      "note": "GET /{code}, 302",
+      "at": [4, 1],
+      "shape": "Fargate"
+    },
+    {
+      "id": "statsapi",
+      "label": "Stats service",
+      "note": "GET /links/{code}/stats",
+      "at": [4, 3],
+      "shape": "Fargate"
+    },
+    {
+      "id": "links",
+      "label": "DynamoDB: links",
+      "note": "key: code",
+      "at": [5, 0],
+      "shape": "DynamoDB"
+    },
+    {
+      "id": "redis",
+      "label": "ElastiCache Redis",
+      "note": "code to URL, 24 h",
+      "at": [5, 1],
+      "shape": "ElastiCache"
+    },
+    {
+      "id": "kinesis",
+      "label": "Kinesis",
+      "note": "click events",
+      "at": [4, 2],
+      "shape": "Kinesis"
+    },
+    {
+      "id": "firehose",
+      "label": "Firehose",
+      "note": "batch to Parquet",
+      "at": [5, 2],
+      "shape": "Firehose"
+    },
+    {
+      "id": "s3",
+      "label": "S3 data lake",
+      "note": "raw clicks by date",
+      "at": [6, 2],
+      "shape": "S3"
+    },
+    {
+      "id": "athena",
+      "label": "Athena",
+      "note": "ad hoc reports",
+      "at": [7, 2],
+      "shape": "Athena"
+    },
+    {
+      "id": "agg",
+      "label": "Lambda",
+      "note": "counts per minute",
+      "at": [5, 3],
+      "shape": "Lambda"
+    },
+    {
+      "id": "stats",
+      "label": "DynamoDB: stats",
+      "note": "keys: code, time",
+      "at": [6, 3],
+      "shape": "DynamoDB"
+    }
+  ],
+  "arrows": [
+    { "from": "client", "to": "edge" },
+    { "from": "edge", "to": "waf" },
+    { "from": "waf", "to": "alb" },
+    { "from": "alb", "to": "create", "label": "create" },
+    { "from": "alb", "to": "redirect" },
+    { "from": "alb", "to": "statsapi", "label": "stats" },
+    { "from": "create", "to": "links", "label": "conditional put" },
+    { "from": "redirect", "to": "redis", "label": "1. lookup" },
+    { "from": "redirect", "to": "links", "label": "2. on a miss" },
+    {
+      "from": "redirect",
+      "to": "kinesis",
+      "label": "3. click",
+      "dashed": true
+    },
+    { "from": "kinesis", "to": "firehose", "dashed": true },
+    { "from": "firehose", "to": "s3", "dashed": true },
+    { "from": "s3", "to": "athena" },
+    { "from": "kinesis", "to": "agg", "dashed": true },
+    { "from": "agg", "to": "stats", "label": "add" },
+    { "from": "statsapi", "to": "stats", "label": "query" }
+  ],
+  "notes": [
+    "Writes: about 40 a second on average, plan for 400. Reads: about 4K a second, plan for 40K. Storage: 50 GB a month.",
+    "Redirects are 302 and not cached at the edge, so every click reaches the service and is counted.",
+    "Analytics never blocks a redirect. If Kinesis is slow, events are buffered, then dropped."
+  ]
+}

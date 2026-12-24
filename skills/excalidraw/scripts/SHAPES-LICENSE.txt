@@ -1,0 +1,3 @@
+shapes.json is adapted from "System Design Components" by Rohan Pithadiya,
+from the Excalidraw libraries collection, under the MIT license:
+https://github.com/excalidraw/excalidraw-libraries

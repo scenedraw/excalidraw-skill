@@ -1,0 +1,62 @@
+{
+  "title": "Distributed key-value store",
+  "nodes": [
+    {
+      "id": "app",
+      "label": "App servers",
+      "at": [0, 0],
+      "shape": "servers",
+      "color": "blue"
+    },
+    {
+      "id": "ring",
+      "label": "Consistent hashing",
+      "note": "picks the node for a key",
+      "at": [1, 0],
+      "shape": "hash-ring",
+      "items": ["N1", "N2", "N3", "N4", "N5"]
+    },
+    {
+      "id": "rep",
+      "label": "Node N2",
+      "note": "each key on 3 nodes",
+      "at": [2, 0],
+      "shape": "replicas"
+    },
+    {
+      "id": "log",
+      "label": "Commit log",
+      "note": "replayed after a crash",
+      "at": [2, 1],
+      "shape": "stream"
+    },
+    {
+      "id": "limit",
+      "label": "Rate limiter",
+      "at": [0, 1],
+      "shape": "rate-limiter"
+    }
+  ],
+  "arrows": [
+    {
+      "from": "app",
+      "to": "ring",
+      "label": "1. hash the key"
+    },
+    {
+      "from": "ring",
+      "to": "rep",
+      "label": "2. write"
+    },
+    {
+      "from": "rep",
+      "to": "log",
+      "label": "3. append"
+    },
+    {
+      "from": "limit",
+      "to": "app",
+      "label": "allow or reject"
+    }
+  ]
+}

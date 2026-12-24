@@ -1,0 +1,60 @@
+{
+  "title": "Chat app",
+  "nodes": [
+    { "id": "a", "label": "Alice", "at": [0, 0], "shape": "mobile" },
+    { "id": "b", "label": "Bob", "at": [0, 2], "shape": "mobile" },
+    {
+      "id": "lb",
+      "label": "Load balancer",
+      "at": [1, 1],
+      "shape": "load-balancer"
+    },
+    {
+      "id": "ws",
+      "label": "Chat servers",
+      "note": "one WebSocket per user",
+      "at": [2, 1],
+      "shape": "servers",
+      "color": "blue"
+    },
+    { "id": "auth", "label": "Sign-in", "at": [2, 0], "shape": "auth" },
+    {
+      "id": "where",
+      "label": "Sessions",
+      "note": "who is on which server",
+      "at": [3, 0],
+      "shape": "cache"
+    },
+    { "id": "q", "label": "Messages", "at": [3, 1], "shape": "queue" },
+    {
+      "id": "db",
+      "label": "Message history",
+      "at": [4, 1],
+      "shape": "document-db"
+    },
+    {
+      "id": "media",
+      "label": "Photos",
+      "at": [2, 2],
+      "shape": "object-storage"
+    },
+    {
+      "id": "push",
+      "label": "Push sender",
+      "note": "when Bob is offline",
+      "at": [3, 2],
+      "color": "orange"
+    }
+  ],
+  "arrows": [
+    { "from": "a", "to": "lb", "label": "1. send" },
+    { "from": "lb", "to": "ws" },
+    { "from": "ws", "to": "auth", "label": "check token" },
+    { "from": "ws", "to": "where", "label": "2. find Bob" },
+    { "from": "ws", "to": "q", "label": "3. queue" },
+    { "from": "q", "to": "db", "label": "4. save" },
+    { "from": "q", "to": "push", "dashed": true },
+    { "from": "ws", "to": "media", "label": "photos" },
+    { "from": "lb", "to": "b", "label": "5. deliver" }
+  ]
+}
