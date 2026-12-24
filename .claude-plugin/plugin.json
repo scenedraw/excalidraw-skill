@@ -2,7 +2,7 @@
   "name": "scenedraw",
   "displayName": "Excalidraw architecture diagrams",
   "description": "Draws system, data and AI agent architectures as editable Excalidraw diagrams, with 65 ready-made objects.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": { "name": "Scenedraw", "email": "hello@scenedraw.app" },
   "homepage": "https://scenedraw.app/excalidraw-skill",
   "repository": "https://github.com/scenedraw/excalidraw-skill",

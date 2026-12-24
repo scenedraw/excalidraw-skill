@@ -205,8 +205,9 @@ const hits = (a, b, box) => {
 
 const segments = (path) => path.slice(1).map((b, i) => [path[i], b]);
 
-/** "reads", but not "reads and writes". */
-const isRead = (label) => /\bread/i.test(label) && !/\bwrit/i.test(label);
+/** "reads" or "then the replicas", but not "reads and writes". */
+const isRead = (label) =>
+  /\b(read|replicas?\b|quer)/i.test(label) && !/\bwrit/i.test(label);
 
 /** Do two paths cross, or run on top of each other? */
 const clash = (first, second) => {
