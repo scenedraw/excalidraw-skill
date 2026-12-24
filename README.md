@@ -1,7 +1,11 @@
 # Excalidraw skill for architecture diagrams
 
 Your coding agent already knows the architecture.
-This skill lets it draw that in Excalidraw, with real pictures for databases, Kafka, AWS services, AI agents and more, instead of a page of boxes.
+This skill lets it draw that in Excalidraw, instead of a page of boxes.
+
+- **Reliable.** Your agent lists the parts and arrows, and a script draws them. The same list always gives the same drawing, and the script checks for overlaps.
+- **Fast.** It took about half the time [in our test](#with-and-without-the-skill): 33 seconds instead of 76 in Claude Code.
+- **Rich.** 65 real pictures for databases, streams, caches, AWS services and AI agents, so Kafka looks like a stream and Postgres like a database.
 
 ![Claude Code draws an order pipeline from one paragraph, and it opens in Scenedraw, where a part is moved by hand](images/demo.gif)
 
@@ -37,6 +41,25 @@ Ask in your own words:
 
 The agent writes the `.excalidraw` file into your project and opens it in [Scenedraw](https://scenedraw.app), where you can fix it by hand and keep it.
 The file also works on excalidraw.com, in VS Code and in Obsidian.
+
+## With and without the skill
+
+We asked for the same photo app architecture three times each way, in Claude Code and in Copilot:
+
+|                                        | Claude Code without | Claude Code with | Copilot without | Copilot with |
+| -------------------------------------- | ------------------- | ---------------- | --------------- | ------------ |
+| Opens, and no arrow runs through a box | 3 of 3              | 3 of 3           | 0 of 3          | 3 of 3       |
+| Average time                           | 76 s                | 33 s             | 92 s            | 46 s         |
+| Parts with a real picture, out of 12   | 0                   | 10               | 0               | 10           |
+
+This is the second Copilot run each way:
+
+![Without the skill, arrows run through boxes and labels sit on top of text. With the skill, most parts have a picture and the arrows go around them](images/with-and-without.png)
+
+It's a small test: one request, on 24 December 2026, with Claude Opus 5.6 and Copilot CLI 1.0.129.
+The test settings blocked some of Copilot's file commands, with and without the skill, which made those runs slower.
+The skill isn't perfect either: in each of the Copilot drawings, an arrow crosses a label.
+For a simple flowchart, your agent may do just as well without it.
 
 ## The objects
 
