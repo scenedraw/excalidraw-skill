@@ -3,9 +3,9 @@
 Your coding agent already knows the architecture.
 This skill lets it draw that in Excalidraw, with real pictures for databases, Kafka, AWS services, AI agents and more, instead of a page of boxes.
 
-![An online shop, drawn from one paragraph of text](images/shop.png)
+![Claude Code draws an order pipeline from one paragraph, and it opens in Scenedraw, where a part is moved by hand](images/demo.gif)
 
-This was drawn from one paragraph of text. The agent wrote a short list of parts and arrows, and the skill did the rest.
+The clip replays a real Claude Code run, shortened from 27 seconds. The agent wrote a short list of parts and arrows, and the skill did the rest.
 
 ## Install
 
@@ -68,6 +68,10 @@ You can change the names inside some of them, such as the regions of a set of re
 The skill only draws. It doesn't suggest an architecture, and it tells the agent not to add or drop anything.
 
 ## More examples
+
+An online shop, also drawn from one paragraph of text:
+
+![Online shop with a web and mobile app, API gateway, Postgres replicas, Kafka and BigQuery](images/shop.png)
 
 |                                         |                                                     |
 | --------------------------------------- | --------------------------------------------------- |
